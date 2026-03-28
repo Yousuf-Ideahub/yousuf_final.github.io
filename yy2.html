@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Seminar Hall Booking System</title>
+
+<style>
+/* ===== BODY BACKGROUND ===== */
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  color:#fff;
+
+  /* FULL PAGE BACKGROUND IMAGE */
+  background: url("download (1).jfif") no-repeat center center fixed;
+  background-size: cover;
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ===== FIRST PAGE (2 BOXES) ===== */
+.role-wrapper{
+  display:flex;
+  gap:60px;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ===== ALL CARDS ===== */
+.container,
+.contain{
+  color:#180009;
+  width:220px;
+
+  min-height:400px;     /* grows automatically */
+  height:auto;
+
+  background:#fff;
+  padding:30px;
+  border-radius:10px;
+  text-align:center;
+
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* images */
+.container img,
+.contain img{
+  width:100%;
+  max-width:150px;
+  display:block;
+  margin:0 auto 10px;
+}
+
+/* headings */
+h1,h2,h3,h4{
+  margin-top:10px;
+  margin-bottom:30px;
+  font-family:"Times New Roman", Times, serif;
+}
+
+/* inputs */
+input,select{
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+  border:none;
+  border-radius:6px;
+  font-family:"Times New Roman", Times, serif;
+}
+
+/* buttons */
+button{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:none;
+  border-radius:6px;
+  background:#080808;
+  color:#fff;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#eb2604;
+}
+
+.card{
+  background:rgba(255,255,255,0.2);
+  padding:12px;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+.period-box{
+  text-align:left;
+  margin:10px 20px;
+  max-height:200px;
+  overflow-y:auto;
+}
+
+.booked{
+  color:red;
+}
+
+.small-btn{
+  padding:6px 12px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== ROLE SELECTION (2 BOXES ONLY HERE) ===== -->
+<div class="role-wrapper" id="rolePage">
+
+  <div class="contain">
+    <img src="staff-removebg-preview.png">
+    <h2>🏛 Seminar Hall Booking</h2>
+    <button onclick="showStaff()">👩‍🏫 Staff Login </button>
+  </div>
+
+  <div class="container">
+    <img src="admin-removebg-preview.png">
+    <h2>🏛 View Seminar Hall Bookings</h2>
+    <button onclick="showAdmin()">👨‍💼 Admin Login</button>
+  </div>
+
+</div>
+
+
+<!-- ===== ADMIN LOGIN ===== -->
+<div class="container" id="adminLogin" style="display:none">
+  <h2>Admin Login</h2>
+  <input id="adminUser" placeholder="Admin Username">
+  <input id="adminPass" type="password" placeholder="Password">
+  <button onclick="adminLogin()">Login</button>
+  <button onclick="back()">⬅ Back</button>
+</div>
+
+<!-- ===== STAFF LOGIN ===== -->
+<div class="container" id="staffLogin" style="display:none">
+  <h2>Staff Login</h2>
+  <input id="staffUser" placeholder="Staff ID">
+  <input id="staffPass" type="password" placeholder="Password">
+  <button onclick="staffLogin()">Login</button>
+  <button onclick="staffRegister()">Register</button>
+  <button onclick="back()">⬅ Back</button>
+</div>
+
+<!-- ===== STAFF MENU ===== -->
+<div class="container" id="staffMenu" style="display:none">
+  <h2>👩‍🏫 Staff Dashboard</h2>
+  <button onclick="openBooking()">📅 Book Seminar Hall</button>
+  <button onclick="openStatus()">📄 Booking Status</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- ===== STAFF BOOKING ===== -->
+<div class="container" id="staffBooking" style="display:none">
+  <h2>📅 Book Seminar Hall</h2>
+  <input id="eventName" placeholder="Event Name">
+  <input id="eventDate" type="date" onchange="updatePeriods()">
+
+  <select id="hall" onchange="updatePeriods()">
+    <option>MBA Seminar Hall</option>
+    <option>BIOTECH Seminar Hall</option>
+  </select>
+
+  <h4>Select Periods (1–7)</h4>
+
+  <div class="period-box">
+    <label><input type="checkbox" class="period" value="1"> 1st Period</label><br>
+    <label><input type="checkbox" class="period" value="2"> 2nd Period</label><br>
+    <label><input type="checkbox" class="period" value="3"> 3rd Period</label><br>
+    <label><input type="checkbox" class="period" value="4"> 4th Period</label><br>
+    <label><input type="checkbox" class="period" value="5"> 5th Period</label><br>
+    <label><input type="checkbox" class="period" value="6"> 6th Period</label><br>
+    <label><input type="checkbox" class="period" value="7"> 7th Period</label>
+  </div>
+
+  <button onclick="bookHall()">Book</button>
+  <button onclick="backToMenu()">⬅ Back</button>
+</div>
+
+<!-- ===== STAFF STATUS ===== -->
+<div class="container" id="staffStatus" style="display:none">
+  <h2>📄 Booking Status</h2>
+  <div id="staffBookings"></div>
+  <button onclick="backToMenu()">⬅ Back</button>
+</div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div class="container" id="adminDash" style="display:none">
+  <h2>📋 Booking Requests</h2>
+  <div id="adminBookings"></div>
+  <button onclick="logout()">Logout</button>
+</div>
+
+
+<script>
+/* ===== ELEMENTS ===== */
+const rolePage = document.getElementById("rolePage");
+const adminLoginDiv = document.getElementById("adminLogin");
+const staffLoginDiv = document.getElementById("staffLogin");
+const staffMenu = document.getElementById("staffMenu");
+const staffBooking = document.getElementById("staffBooking");
+const staffStatus = document.getElementById("staffStatus");
+const adminDash = document.getElementById("adminDash");
+
+let currentStaff=null;
+let bookings=JSON.parse(localStorage.getItem("bookings"))||[];
+
+/* ===== NAV ===== */
+function showAdmin(){ rolePage.style.display="none"; adminLoginDiv.style.display="block"; }
+function showStaff(){ rolePage.style.display="none"; staffLoginDiv.style.display="block"; }
+function back(){ location.reload(); }
+function logout(){ location.reload(); }
+
+function backToMenu(){
+  staffBooking.style.display="none";
+  staffStatus.style.display="none";
+  staffMenu.style.display="block";
+}
+
+/* ===== ADMIN ===== */
+function adminLogin(){
+  if(adminUser.value==="admin" && adminPass.value==="admin123"){
+    adminLoginDiv.style.display="none";
+    adminDash.style.display="block";
+    loadAdminBookings();
+  } else alert("Invalid Admin Login");
+}
+
+/* ===== STAFF ===== */
+function staffRegister(){
+  localStorage.setItem("staff_"+staffUser.value, staffPass.value);
+  alert("Registered");
+}
+
+function staffLogin(){
+  if(localStorage.getItem("staff_"+staffUser.value)===staffPass.value){
+    currentStaff=staffUser.value;
+    staffLoginDiv.style.display="none";
+    staffMenu.style.display="block";
+  } else alert("Invalid");
+}
+
+function openBooking(){ staffMenu.style.display="none"; staffBooking.style.display="block"; }
+function openStatus(){ staffMenu.style.display="none"; staffStatus.style.display="block"; loadStaffBookings(); }
+
+/* ===== BOOKING ===== */
+function bookHall(){
+  bookings.push({staff:currentStaff,event:eventName.value,date:eventDate.value,hall:hall.value,periods:"-",status:"Pending"});
+  localStorage.setItem("bookings",JSON.stringify(bookings));
+  alert("Booked");
+}
+
+function loadStaffBookings(){
+  staffBookings.innerHTML="";
+  bookings.filter(b=>b.staff===currentStaff).forEach(b=>{
+    staffBookings.innerHTML+=`<div class="card">${b.event} | ${b.date} | ${b.status}</div>`;
+  });
+}
+
+function loadAdminBookings(){
+  adminBookings.innerHTML="";
+  bookings.forEach(b=>{
+    adminBookings.innerHTML+=`<div class="card">${b.event} | ${b.date}</div>`;
+  });
+}
+</script>
+
+</body>
+</html>
